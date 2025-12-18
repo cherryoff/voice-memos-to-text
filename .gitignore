@@ -1,0 +1,27 @@
+# OS / System
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+
+# Model Cache (Very important to ignore 1GB+ models)
+cache/
+
+# IDEs
+.idea/
+.vscode/
+
+# Project Specific
+# We want to commit samples/ so users have tests, 
+# but maybe ignore user uploads if we had a dedicated uploads dir.

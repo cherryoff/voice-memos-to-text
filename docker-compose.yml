@@ -1,0 +1,13 @@
+services:
+  whisper:
+    build: .
+    container_name: whisper-service
+    ports:
+      - "9000:9000"
+    environment:
+      # Options: tiny, base, small, medium, large
+      - ASR_MODEL=medium
+    volumes:
+      # persist cache to avoid re-downloading models
+      - ./cache:/root/.cache/whisper
+    restart: unless-stopped
