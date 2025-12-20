@@ -22,11 +22,13 @@ RUN pip install --no-cache-dir \
 # Copy application code
 COPY app.py .
 
-# Cache directory for models
+# Default configuration
+ENV ASR_MODEL=base
+ENV ASR_PORT=9000
 ENV XDG_CACHE_HOME=/root/.cache
 
-# Expose port
-EXPOSE 9000
+# Expose the port (this is just documentation in Docker, but good practice)
+EXPOSE $ASR_PORT
 
-# Run the application
-CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "9000"]
+# Run the application using shell form to expand variables
+CMD uvicorn app:app --host 0.0.0.0 --port $ASR_PORT
